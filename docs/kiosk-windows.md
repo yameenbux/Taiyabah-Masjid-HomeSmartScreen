@@ -66,7 +66,7 @@ sign in again?** → **Never**.
 Install Chrome. Create a shortcut with these flags — the target, in one line:
 
 ```
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble --disable-features=TranslateUI --check-for-update-interval=604800 --autoplay-policy=no-user-gesture-required --user-data-dir="C:\kiosk-profile" https://yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble --disable-features=TranslateUI --check-for-update-interval=604800 --autoplay-policy=no-user-gesture-required --user-data-dir="C:\kiosk-profile" https://home.taiyabahmasjid.com/
 ```
 
 What each one is for:

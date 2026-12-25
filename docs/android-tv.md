@@ -102,8 +102,8 @@ standard behaviour back, which is a safe failure. Test on one stick before doing
 
 ### The URL bar across the top of the app
 
-If the installed app shows a close button and `yameenbux.github.io` along the top, that is the **Custom
-Tabs toolbar**, and it means Android could not verify that this app owns that site.
+If the installed app shows a close button and `home.taiyabahmasjid.com` along the top, that is the
+**Custom Tabs toolbar**, and it means Android could not verify that this app owns that site.
 
 `fallbackType: webview` does not prevent it. That fallback only runs when *no* Custom Tabs provider
 exists — and Fire OS's Silk **does** provide Custom Tabs, so the TWA path is taken and the WebView is
@@ -115,17 +115,14 @@ So on Fire TV, **asset links are what remove the bar** — they are not optional
 
 1. Every build writes an `assetlinks.json` carrying the fingerprint of the key that signed it. It's
    attached to the Release next to the APK, uploaded as an artifact, and printed in the job summary.
-2. Create a repo named **exactly** `yameenbux.github.io`, enable Pages on it, and put that file at
-   `.well-known/assetlinks.json`, so it serves from
-   `https://yameenbux.github.io/.well-known/assetlinks.json`.
+2. The dashboard now has its own domain (`home.taiyabahmasjid.com`, via this repo's `CNAME` file), so
+   that file just needs to live in this repo at `.well-known/assetlinks.json` — no separate repo —
+   serving from `https://home.taiyabahmasjid.com/.well-known/assetlinks.json`.
 3. Force-stop and reopen the app. The bar should be gone.
 
 > **Set the keystore secrets first.** Without `ANDROID_KEYSTORE_BASE64` the build signs with a throwaway
 > key, so the fingerprint — and therefore this file — changes on every build and the bar returns each
 > time. Setting a stable key once makes this a one-off job.
-
-A custom domain (`home.taiyabahmasjid.com`) would avoid the separate repo entirely, since `.well-known/`
-would then sit at a root you control.
 
 ### Stopping it sleeping
 
@@ -273,12 +270,12 @@ That last line is the check that matters. A package that only verifies v1 will n
 
 ## 5. Asset links, or live with the address bar
 
-Digital Asset Links are checked **per-origin, not per-path**. The site lives at
-`yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/`, so the file has to sit at the root of the
-domain — which means a separate repo literally named `yameenbux.github.io`, serving:
+Digital Asset Links are checked **per-origin, not per-path**. The site lives at its own domain,
+`home.taiyabahmasjid.com` (this repo's `CNAME` file), so the file just sits at the root of this
+repo's published output:
 
 ```
-https://yameenbux.github.io/.well-known/assetlinks.json
+https://home.taiyabahmasjid.com/.well-known/assetlinks.json
 ```
 
 Get the fingerprint from the key you just made:
@@ -299,8 +296,7 @@ keytool -list -v -keystore taiyabah-release.keystore -alias taiyabah | grep -A1 
 ```
 
 Skipping this leaves Chrome's address bar visible in the app, and on newer Chrome it can crash on
-launch instead. **The proper fix is a custom domain** — put the dashboard on
-`home.taiyabahmasjid.com` and `.well-known/` becomes controllable at that origin's root.
+launch instead.
 
 If you later publish through Google Play, note that **Play re-signs the app**, so this fingerprint
 stops being the one Android checks. After uploading, go to Play Console → Setup → App integrity, copy
@@ -331,7 +327,7 @@ it at 5am.
 ## Known-good facts, so nobody re-derives them
 
 - Package ID in the built manifest: `com.taiyabahmasjid.homescreen`
-- Scope: `https://yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/`
+- Scope: `https://home.taiyabahmasjid.com/`
 - `minSdkVersion 23`, `targetSdkVersion 36`
 - A local Gradle build needs `dl.google.com`, `repo.maven.apache.org` and `services.gradle.org`.
   Measured from a restricted network: the last two resolve, **`dl.google.com` does not**, and it's the

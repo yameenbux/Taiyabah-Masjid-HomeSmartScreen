@@ -592,13 +592,10 @@ Known state of the generated package, read out of an actual PWABuilder download 
 
 ### Digital Asset Links — the address-bar problem
 
-**Checked per-origin, not per-path.** Because the site lives at
-`yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/`, `.well-known/assetlinks.json` has to be reachable at
-the *root* of `yameenbux.github.io` — which means a separate repo literally named `yameenbux.github.io`, not
-this one. Without it the packaged app still installs and runs, it just shows Chrome's address bar; on newer
-Chrome it can also crash on launch. **Recommended real fix: move this dashboard to a subdomain of
-taiyabahmasjid.com** (e.g. `home.taiyabahmasjid.com`) so `.well-known/` is controllable at that origin's
-root.
+**Checked per-origin, not per-path.** The site now lives at its own domain, `home.taiyabahmasjid.com`
+(this repo's `CNAME` file), so `.well-known/assetlinks.json` just needs to sit in this repo's own
+published output — no separate repo needed. Without it the packaged app still installs and runs, it
+just shows Chrome's address bar; on newer Chrome it can also crash on launch.
 
 **If you publish through Google Play, this is a two-step job**, per PWABuilder's own `next-steps.md`: Play
 **re-signs the app** with its own key, so the fingerprint in the `assetlinks.json` that came with your
@@ -629,8 +626,8 @@ Custom-Tabs-capable browser to render. That kills a *stock* TWA build. It does n
 Two useful consequences of going WebView on Fire TV:
 
 - **Digital Asset Links stop mattering.** Asset links exist to remove the address bar from a Custom Tabs
-  TWA. A WebView has no address bar, so the whole `yameenbux.github.io/.well-known/` problem — the one
-  pushing toward a custom domain — simply doesn't apply to this build.
+  TWA. A WebView has no address bar, so the whole `.well-known/assetlinks.json` question simply doesn't
+  apply to this build.
 - Fire TV needs the same `LEANBACK_LAUNCHER` category as Android TV for a sideloaded app to appear in the
   launcher, so the manifest patch in `docs/android-tv.md` covers both platforms unchanged.
 

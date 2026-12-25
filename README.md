@@ -3,7 +3,7 @@
 **A prayer-times display for tablets and TVs that also carries the masjid's live broadcast — built to
 replace the FM radio receiver on a kitchen worktop, and to keep working on a screen nobody is touching.**
 
-🔗 **[View it live](https://yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/)**
+🔗 **[View it live](https://home.taiyabahmasjid.com/)**
 
 ![The dashboard on a 1080p TV](docs/screenshot-dashboard.png)
 
@@ -96,7 +96,7 @@ released entirely in CI, so it can be rebuilt from any device without an Android
 
 ## Try it
 
-**Just look at it:** [open the live site](https://yameenbux.github.io/Taiyabah-Masjid-HomeSmartScreen/).
+**Just look at it:** [open the live site](https://home.taiyabahmasjid.com/).
 
 **Install it on a tablet** (recommended — installed apps get much more relaxed audio permissions):
 
