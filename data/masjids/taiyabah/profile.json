@@ -23,7 +23,7 @@
   },
   "give": {
     "scanLabel": "Scan to give any amount",
-    "otherAmountUrl": "https://www.taiyabahmasjid.com/product/dome-donation/",
+    "otherAmountUrl": "https://www.taiyabahmasjid.com/#donate",
     "giftAidNote": "If you're a UK taxpayer, please add Gift Aid — it adds 25p to every £1 at no cost to you.",
     "bankHeading": "Or transfer directly",
     "bank": {
@@ -33,10 +33,10 @@
       "accountNumber": "02320258"
     },
     "note": "Bolton Central Islamic Society · Registered charity 1041569.",
-    "qrUrl": "https://www.taiyabahmasjid.com/product/dome-donation/",
+    "qrUrl": "https://www.taiyabahmasjid.com/#donate",
     "qrLabel": "Scan to give",
     "qrEnabled": true,
-    "qrNote": "qrUrl is what the on-screen QR encodes. Point it at a Stripe Payment Link when one exists — fewer steps than the shop page and it brings Apple/Google Pay, which is most of the conversion win on a phone. After changing it run tools/make-qr.py; build.py fails if the QR and this URL disagree."
+    "qrNote": "qrUrl is what the on-screen QR encodes. Was product/dome-donation/ — a shop page that was never built, so every scan 404'd; now the site's own live donate section. Still worth a Stripe Payment Link when one exists — fewer steps than the full page and it brings Apple/Google Pay, which is most of the conversion win on a phone. After changing it run tools/make-qr.py; build.py fails if the QR and this URL disagree."
   },
   "appeal": {
     "eyebrow": "The New Build",
